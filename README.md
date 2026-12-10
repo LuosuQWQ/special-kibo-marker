@@ -8,7 +8,7 @@
 
 只读内存 · 不注入 · 不修改游戏文件 · 单机离线
 
-[**⬇ 下载（解压即用）**](../../releases/latest)　·　[使用说明](#快速开始)　·　[常见问题](#常见问题)　·　[免责声明](#免责声明)
+[**⬇ 下载（解压即用）**](https://github.com/LuosuQWQ/special-kibo-marker/releases/latest)　·　[使用说明](#快速开始)　·　[常见问题](#常见问题)　·　[免责声明](#免责声明)
 
 ![platform](https://img.shields.io/badge/Windows-10%2F11-0078D6?logo=windows)
 ![python](https://img.shields.io/badge/Python-3.14%20内置-3776AB?logo=python&logoColor=white)
@@ -36,9 +36,17 @@
 
 ## ⬇ 下载
 
-**新手直接下这个 → [ Releases 页面 ](../../releases/latest) → 下载 `特殊奇波标记-V1.0.zip`**
+**新手直接下这个 → [Releases 页面](../../releases/latest) → 下载 `SKM-v1.0.zip`（40 MB）**
 
 解压 → 双击 `安装.bat` → 自动装好并启动。**不需要安装 Python**（内置运行时）。
+
+### 一句话直链
+
+```
+https://github.com/LuosuQWQ/special-kibo-marker/releases/latest
+```
+
+打开就能看到 `SKM-v1.0.zip`，点一下就开始下载。
 
 ### GitHub 上两种下载方式的区别
 
