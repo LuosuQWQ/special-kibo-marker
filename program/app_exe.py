@@ -310,24 +310,31 @@ def try_pywebview(url):
 
 
 def watch_life():
-    """窗口关了 / 页面 45 秒没心跳 -> 退出，避免进程残留"""
+    """窗口关了 -> 退出。
+    心跳只用于"没有自己窗口"的兜底模式（默认浏览器标签），
+    因为 Chrome 会把后台窗口的定时器限流到 ~1 次/分钟，
+    按 45 秒判死会把正在挂机看图的用户误杀。
+    """
     miss = 0
     started = False
+    have_window = False
     while True:
         time.sleep(2)
         try:
             if find_window():
                 started = True
+                have_window = True
                 miss = 0
             elif started:
                 miss += 1
                 if miss >= 2:
                     log("window closed -> exit")
                     os._exit(0)
-            ping = S.STATE.get("ping")
-            if ping and time.time() - ping > 45:
-                log("no heartbeat 45s -> exit")
-                os._exit(0)
+            if not have_window:
+                ping = S.STATE.get("ping")
+                if ping and time.time() - ping > 180:
+                    log("no heartbeat 180s -> exit (tab fallback)")
+                    os._exit(0)
         except Exception:
             pass
 

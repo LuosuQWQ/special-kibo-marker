@@ -1333,7 +1333,8 @@ document.getElementById("re").onclick=async function(){
     setTimeout(function(){ b.textContent="重新挂载"; b.disabled=false; }, 1500);
     AUTO=false; tick();
     if(!j.ok) showDiag(j.err);
-  }catch(e){ b.textContent="失败"; b.disabled=false; }
+  }catch(e){ b.textContent="失败"; b.disabled=false;
+    setTimeout(function(){ b.textContent="重新挂载"; }, 1500); }
 };
 
 function showDiag(err){
@@ -1449,6 +1450,8 @@ document.getElementById("fSpecial").onchange=applyFilters;
 document.getElementById("hSpec").onchange=drawArrows;
 document.getElementById("hUnl").onchange=drawArrows;
 setInterval(function(){ fetch('/api/ping',{cache:'no-store'}).catch(function(){}); }, 5000);
+document.addEventListener('visibilitychange', function(){ if(!document.hidden){ fetch('/api/ping',{cache:'no-store'}).catch(function(){}); } });
+window.addEventListener('focus', function(){ fetch('/api/ping',{cache:'no-store'}).catch(function(){}); });
 setInterval(function(){ fetch("/api/state",{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){ var b=document.getElementById("elevbar"); if(!b) return; var e=String((d&&d.err)||""); var needAdmin = e.indexOf("access_denied")>=0; var realFail = needAdmin || e.indexOf("game_not_running")>=0 || e.indexOf("RuntimeError")>=0; if(needAdmin){ b.style.display="flex";   if(b.getAttribute("data-kind")!=="admin"){ b.setAttribute("data-kind","admin");     b.innerHTML = '<b>需要管理员权限</b><span>读取游戏内存需要比游戏更高的权限。点右边按钮会弹 UAC，点「是」即可。</span>'                  + '<button id="elevbtn" class="btn-primary" style="height:30px;padding:0 16px">以管理员重启</button>';     var eb=document.getElementById("elevbtn");     if(eb) eb.onclick=function(){ this.disabled=true; this.textContent="正在提权…";       fetch("/api/elevate",{cache:"no-store"}).then(function(){ setTimeout(function(){location.reload();},3000); }).catch(function(){location.reload();}); };   } } else if(realFail && d.diag){ b.style.display="flex";   if(b.getAttribute("data-kind")!=="fail"){ b.setAttribute("data-kind","fail");     b.innerHTML = '<b>读取失败</b><span>诊断日志已生成，把下面这个文件发给我即可。</span>'                  + '<span id="diagfile" style="color:#a5772a;font-weight:700"></span>'                  + '<button id="opendiag" class="btn-ghost" style="height:28px">打开日志目录</button>';     var od=document.getElementById("opendiag");     if(od) od.onclick=function(){ fetch("/api/opendiag").catch(function(){}); };   }   var el=document.getElementById("diagfile"); if(el) el.textContent = d.diag; } else { b.style.display="none"; b.setAttribute("data-kind",""); }}).catch(function(){}); }, 4000);
 var _eb=document.getElementById("elevbtn");
 if(_eb){ _eb.onclick=function(){ this.disabled=true; this.textContent="\u6b63\u5728\u63d0\u6743\u2026"; fetch("/api/elevate",{cache:"no-store"}).then(function(){ setTimeout(function(){ location.reload(); },3000); }).catch(function(){ location.reload(); }); }; }

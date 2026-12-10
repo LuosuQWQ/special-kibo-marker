@@ -71,7 +71,9 @@ curl http://127.0.0.1:8770/api/quit
 ### 2.3 生命周期
 
 - 关窗 → `watch_life()` 检测窗口消失 → `os._exit(0)`
-- 页面每 5 秒 `/api/ping`；**45 秒没心跳 → 自杀**（防止关掉标签页后残留）
+- 页面每 5 秒 `/api/ping`；**只有在没找到自己窗口（浏览器标签兜底）时**才用 180 秒心跳超时判死。
+  有窗口时一律靠「窗口消失」判断，绝不能用心跳杀——Chrome 会把后台窗口定时器限流到约 1 次/分钟，
+  45 秒判死会把正在挂机看图的用户误杀（v1.0 真实事故）
 - `/api/quit` → 先 `WIN_HOOK.shutdown()`（关窗口）→ 再 `os._exit(0)`
 - 改动这些逻辑后，务必测「启动→退出→查残留进程」
 
@@ -246,7 +248,8 @@ curl http://127.0.0.1:8770/api/quit
 | `attempt N timeout, closing bad windows` | 窗口白屏/没起来，在重试 |
 | `all attempts failed -> default browser` | 退化成浏览器标签 |
 | `ShellExecuteW runas rc=..` | 提权尝试；`rc=1223` = 用户点了否 |
-| `window closed -> exit` / `no heartbeat 45s -> exit` | 生命周期监控正常工作 |
+| `window closed -> exit` | 窗口关了，进程正常退出 |
+| `no heartbeat 180s -> exit (tab fallback)` | 兜底模式（浏览器标签）长时间无心跳 |
 | `shutdown requested hwnd=..` | 用户点了退出 |
 
 #### 读 `errlog.txt`
