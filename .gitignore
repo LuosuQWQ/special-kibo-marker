@@ -1,0 +1,25 @@
+# 运行时（体积大，走 Release 分发）
+runtime/
+
+# 运行缓存
+data/
+*.log
+diag_*.txt
+mem.log
+errlog.txt
+setup.log
+
+# 本机生成的快捷方式
+*.lnk
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+
+# 编辑器
+.vscode/
+.idea/
+.DS_Store
+
+# 浏览器 profile（工具打开窗口时生成）
+data/browser*/
